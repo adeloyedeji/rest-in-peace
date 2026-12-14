@@ -5,11 +5,14 @@
  * building robust, powerful web applications using Vue and Laravel.
  */
 
-require('./bootstrap');
+import { createApp } from 'vue';
+import Noty from 'noty';
+import Moment from 'moment';
+import { store } from './store';
+import './bootstrap';
 
-window.Vue = require('vue');
-window.Noty = require('Noty');
-window.Moment = require('moment');
+window.Noty = Noty;
+window.Moment = Moment;
 
 /**
  * Next, we will create a fresh Vue application instance and attach it to
@@ -17,23 +20,35 @@ window.Moment = require('moment');
  * or customize the JavaScript scaffolding to fit your unique needs.
  */
 
-Vue.component('example-component', require('./components/ExampleComponent.vue'));
-Vue.component('add-project', require('./components/AddProjectComponent.vue'));
-Vue.component('edit-project', require('./components/EditProjectComponent.vue'));
-Vue.component('delete-project', require('./components/DeleteProjectComponent.vue'));
-Vue.component('add-beneficiary-personal', require('./components/AddBeneficiaryPersonalComponent.vue'));
-Vue.component('add-beneficiary-household', require('./components/AddBeneficiaryHouseholdComponent.vue'));
-Vue.component('add-beneficiary-contact', require('./components/AddBeneficiaryContactComponent.vue'));
-Vue.component('beneficiary-dependent-component', require('./components/BeneficiaryDependentComponent.vue'));
-Vue.component('beneficiary-dependent-component-profile', require('./components/BeneficiaryDependentProfileComponent.vue'));
-Vue.component('project-list', require('./components/ProjectListComponent.vue'));
-Vue.component('view-project', require('./components/ViewProject.vue'));
-Vue.component('view-project-sidebar', require('./components/ViewProjectSidebar.vue'));
-Vue.component('add-structure-beneficiary', require('./components/AddStructureBeneficiary.vue'));
+import ExampleComponent from './components/ExampleComponent.vue';
+import AddProjectComponent from './components/AddProjectComponent.vue';
+import EditProjectComponent from './components/EditProjectComponent.vue';
+import DeleteProjectComponent from './components/DeleteProjectComponent.vue';
+import AddBeneficiaryPersonalComponent from './components/AddBeneficiaryPersonalComponent.vue';
+import AddBeneficiaryHouseholdComponent from './components/AddBeneficiaryHouseholdComponent.vue';
+import AddBeneficiaryContactComponent from './components/AddBeneficiaryContactComponent.vue';
+import BeneficiaryDependentComponent from './components/BeneficiaryDependentComponent.vue';
+import BeneficiaryDependentProfileComponent from './components/BeneficiaryDependentProfileComponent.vue';
+import ProjectListComponent from './components/ProjectListComponent.vue';
+import ViewProject from './components/ViewProject.vue';
+import ViewProjectSidebar from './components/ViewProjectSidebar.vue';
+import AddStructureBeneficiary from './components/AddStructureBeneficiary.vue';
 
-import { store } from './store';
+const app = createApp({});
 
-const app = new Vue({
-    el: '#vueId',
-    store
-});
+app.component('example-component', ExampleComponent);
+app.component('add-project', AddProjectComponent);
+app.component('edit-project', EditProjectComponent);
+app.component('delete-project', DeleteProjectComponent);
+app.component('add-beneficiary-personal', AddBeneficiaryPersonalComponent);
+app.component('add-beneficiary-household', AddBeneficiaryHouseholdComponent);
+app.component('add-beneficiary-contact', AddBeneficiaryContactComponent);
+app.component('beneficiary-dependent-component', BeneficiaryDependentComponent);
+app.component('beneficiary-dependent-component-profile', BeneficiaryDependentProfileComponent);
+app.component('project-list', ProjectListComponent);
+app.component('view-project', ViewProject);
+app.component('view-project-sidebar', ViewProjectSidebar);
+app.component('add-structure-beneficiary', AddStructureBeneficiary);
+
+app.use(store);
+app.mount('#vueId');
