@@ -1,9 +1,6 @@
-import Vuex from 'vuex'
-import Vue from 'vue'
+import { createStore } from 'vuex'
 
-Vue.use(Vuex)
-
-export const store = new Vuex.Store({
+export const store = createStore({
     state: {
         project: {},
         occupation: [],

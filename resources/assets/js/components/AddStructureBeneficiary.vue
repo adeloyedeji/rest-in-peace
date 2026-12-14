@@ -146,7 +146,6 @@
 <script>
 import Dropzone from 'dropzone'
 
-Dropzone.autoDiscover = false
 export default {
     props: {
         pk: {

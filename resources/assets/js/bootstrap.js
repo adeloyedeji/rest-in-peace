@@ -1,11 +1,10 @@
 
 window._ = require('lodash');
-window.Popper = require('popper.js').default;
 
 /**
- * We'll load jQuery and the Bootstrap jQuery plugin which provides support
- * for JavaScript based Bootstrap features such as modals and tabs. This
- * code may be modified to fit the specific needs of your application.
+ * We'll load jQuery and the Bootstrap bundle which provides support for
+ * JavaScript based Bootstrap features such as modals and tabs. Bootstrap 5
+ * no longer uses jQuery, but jQuery is still used by some components.
  */
 
 try {
